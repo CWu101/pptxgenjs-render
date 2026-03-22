@@ -1,0 +1,53 @@
+{
+  "name": "pptgenjs-render",
+  "version": "0.1.0",
+  "description": "Type-safe React JSX DSL toolkit for editing, previewing, rendering, and downloading PowerPoint presentations.",
+  "license": "MIT",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "example:dev": "vite --config example/vite.config.ts",
+    "example:build": "vite build --config example/vite.config.ts",
+    "llm-example:dev": "vite --config llm_example/vite.config.ts",
+    "llm-example:build": "vite build --config llm_example/vite.config.ts"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "dependencies": {
+    "color": "^4.2.3",
+    "cross-fetch": "^4.0.0",
+    "pptxgenjs": "^3.12.0",
+    "react-is": "^19.1.0",
+    "sucrase": "^3.35.0"
+  },
+  "devDependencies": {
+    "@types/color": "^3.0.6",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.1",
+    "@types/react-dom": "^19.1.2",
+    "@types/react-is": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsup": "^8.0.2",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.5",
+    "vitest": "^3.1.1"
+  }
+}
